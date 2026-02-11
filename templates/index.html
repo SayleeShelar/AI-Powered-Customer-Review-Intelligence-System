@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Product Review Intelligence System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>🤖 AI Product Review Intelligence</h1>
+                <p class="subtitle">Multi-Product Sentiment Analysis & Comparison Platform</p>
+            </div>
+        </header>
+
+        <section class="product-management card">
+            <h2>Product Management</h2>
+            <div class="upload-section">
+                <h3>Upload Reviews File</h3>
+                <p style="color: #666; margin-bottom: 15px;">Upload CSV or Excel file with columns: <strong>product, review, rating</strong></p>
+                <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" multiple>
+                <button onclick="uploadFile()" class="btn-primary" style="width: auto; padding: 12px 30px; margin-top: 10px;">Upload & Analyze</button>
+                <div id="uploadStatus" style="margin-top: 10px;"></div>
+            </div>
+            <hr style="margin: 30px 0; border: none; border-top: 2px solid #e0e0e0;">
+            <div>
+                <h3>Or Add Product Manually</h3>
+                <div class="product-controls">
+                    <input type="text" id="newProductName" placeholder="Enter product name (e.g., iPhone 15)">
+                    <button onclick="addProduct()" class="btn-primary" style="width: auto; padding: 12px 30px;">Add Product</button>
+                </div>
+            </div>
+            <div id="productsList" class="products-list"></div>
+        </section>
+
+        <div class="main-grid">
+            <section class="input-section card">
+                <h2>Submit Review</h2>
+                <form id="reviewForm">
+                    <div class="form-group">
+                        <label>Select Product</label>
+                        <select id="productSelect" required>
+                            <option value="">-- Choose Product --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Customer Review</label>
+                        <textarea id="reviewText" placeholder="Enter customer review..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Rating</label>
+                        <div class="rating-input">
+                            <input type="range" id="rating" min="1" max="5" value="3">
+                            <span id="ratingValue">3</span> ⭐
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">Analyze Review</button>
+                </form>
+            </section>
+
+            <section class="analytics-section card">
+                <h2>Analytics Dashboard</h2>
+                <div class="form-group">
+                    <label>View Analytics For:</label>
+                    <select id="analyticsProduct" onchange="loadAnalytics()">
+                        <option value="">All Products</option>
+                    </select>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalReviews">0</div>
+                        <div class="stat-label">Total Reviews</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="avgRating">0.0</div>
+                        <div class="stat-label">Avg Rating</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="positivePercent">0%</div>
+                        <div class="stat-label">Positive</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="negativePercent">0%</div>
+                        <div class="stat-label">Negative</div>
+                    </div>
+                </div>
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <canvas id="sentimentChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="keywordsChart"></canvas>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <section class="comparison-section card">
+            <h2>Product Comparison</h2>
+            <div id="comparisonContainer"></div>
+            <div class="chart-container" style="max-width: 800px; margin: 20px auto;">
+                <canvas id="comparisonChart"></canvas>
+            </div>
+        </section>
+
+        <section class="results-section card">
+            <h2>Recent Analysis</h2>
+            <div id="resultsContainer"></div>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
